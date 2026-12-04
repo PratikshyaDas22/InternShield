@@ -1,0 +1,897 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>InternShield — Defense Protocol OS_v4.2</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #1a0418;
+      }
+      body {
+        background: radial-gradient(circle at 50% 20%, #3A0F34 0%, #20041f 50%, #120112 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a0418;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E88800;
+      border: 1px solid #DDE3E8;
+    }
+
+    /* Neo-Brutalist Sharp Shadows */
+    .brutal-shadow-silver {
+      box-shadow: 6px 6px 0px #DDE3E8;
+    }
+    .brutal-shadow-silver-lg {
+      box-shadow: 10px 10px 0px #DDE3E8;
+    }
+    .brutal-shadow-marigold {
+      box-shadow: 6px 6px 0px #E88800;
+    }
+    .brutal-shadow-marigold-lg {
+      box-shadow: 10px 10px 0px #E88800;
+    }
+    .brutal-shadow-deep {
+      box-shadow: 8px 8px 0px #120112;
+    }
+    .brutal-shadow-aubergine {
+      box-shadow: 8px 8px 0px #3A0F34;
+    }
+
+    /* Active Press Button states */
+    .brutal-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .brutal-btn:active {
+      transform: translate(4px, 4px) !important;
+      box-shadow: 0px 0px 0px transparent !important;
+    }
+
+    /* Grid Texture */
+    .cyber-brutal-grid {
+      background-image: 
+        linear-gradient(to right, rgba(221, 227, 232, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(221, 227, 232, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Laptop / 3D Perspective Floating */
+    @keyframes neoFloat {
+      0%, 100% {
+        transform: perspective(1200px) rotateX(7deg) rotateY(-3.5deg) translateY(0px);
+      }
+      50% {
+        transform: perspective(1200px) rotateX(4.5deg) rotateY(-1.5deg) translateY(-14px);
+      }
+    }
+    .animate-neo-laptop {
+      animation: neoFloat 7s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    /* Scanning Laser Line Sweep */
+    @keyframes scanBeam {
+      0% {
+        top: 0%;
+        opacity: 0.95;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        top: 100%;
+        opacity: 0.95;
+      }
+    }
+    .scanner-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #E88800;
+      box-shadow: 0 0 16px 4px #E88800, 0 0 32px 8px rgba(232, 136, 0, 0.7);
+      animation: scanBeam 1.8s ease-in-out infinite alternate;
+    }
+
+    /* Laser connector line pulse */
+    @keyframes dashPulse {
+      to {
+        stroke-dashoffset: -20;
+      }
+    }
+    .connector-dash {
+      stroke-dasharray: 6 4;
+      animation: dashPulse 1.2s linear infinite;
+    }
+  </style>
+</head>
+<body class="text-[#DDE3E8] font-['Space_Grotesk'] min-h-screen relative selection:bg-[#E88800] selection:text-[#1a0418] cyber-brutal-grid overflow-y-auto" style="background-color: rgb(26, 4, 24); background-image: linear-gradient(to right, rgba(221, 227, 232, 0.05) 1px, transparent 1px), linear-gradient(rgba(221, 227, 232, 0.05) 1px, transparent 1px), radial-gradient(circle at 50% 20%, rgb(58, 15, 52) 0%, rgb(32, 4, 31) 50%, rgb(18, 1, 18) 100%); background-size: 20px 20px, 20px 20px, 100% 100%;">
+<!-- Background 3D Engine: Interactive Three.js scene -->
+<!-- STITCH_THREEJS_START:ANIMATION_8 class="fixed inset-0 w-full h-full pointer-events-none z-0" -->
+<div class="fixed inset-0 w-full h-full pointer-events-none z-0" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_8" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_8');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const container = document.getElementById('threejs-container-ANIMATION_8') || document.body;
+const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 1000);
+camera.position.set(0, 0, 50);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+container.appendChild(renderer.domElement);
+
+// Cyber grid floor in deep aubergine & marigold
+const gridHelper = new THREE.GridHelper(160, 40, 0xE88800, 0x3A0F34);
+gridHelper.position.y = -22;
+gridHelper.material.opacity = 0.28;
+gridHelper.material.transparent = true;
+scene.add(gridHelper);
+
+// Cyber particle nebula
+const particlesCount = 700;
+const posArray = new Float32Array(particlesCount * 3);
+const colorsArray = new Float32Array(particlesCount * 3);
+
+const colorAubergine = new THREE.Color('#3A0F34');
+const colorMarigold = new THREE.Color('#E88800');
+const colorSilver = new THREE.Color('#DDE3E8');
+
+for (let i = 0; i < particlesCount * 3; i += 3) {
+  posArray[i] = (Math.random() - 0.5) * 130;
+  posArray[i + 1] = (Math.random() - 0.5) * 90;
+  posArray[i + 2] = (Math.random() - 0.5) * 80;
+
+  const rand = Math.random();
+  const c = rand > 0.65 ? colorMarigold : (rand > 0.35 ? colorSilver : colorAubergine);
+  colorsArray[i] = c.r;
+  colorsArray[i + 1] = c.g;
+  colorsArray[i + 2] = c.b;
+}
+
+const particlesGeo = new THREE.BufferGeometry();
+particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+particlesGeo.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+
+const particlesMat = new THREE.PointsMaterial({
+  size: 1.5,
+  vertexColors: true,
+  transparent: true,
+  opacity: 0.75,
+  blending: THREE.AdditiveBlending
+});
+
+const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+scene.add(particlesMesh);
+
+// 3D Geometric Floating Holographic Shield & Neo-Brutalist Wireframe Box
+const neoGroup = new THREE.Group();
+
+// Wireframe Box outline (Brutalist cyber frame)
+const boxGeo = new THREE.BoxGeometry(22, 14, 2.5);
+const boxEdges = new THREE.EdgesGeometry(boxGeo);
+const boxLineMat = new THREE.LineBasicMaterial({ color: 0xE88800, linewidth: 2, transparent: true, opacity: 0.45 });
+const wireframeBox = new THREE.LineSegments(boxEdges, boxLineMat);
+neoGroup.add(wireframeBox);
+
+// Tilted Gyroscope Rings
+const ringGeo1 = new THREE.TorusGeometry(14, 0.08, 16, 80);
+const ringMat1 = new THREE.MeshBasicMaterial({ color: 0xDDE3E8, wireframe: true, transparent: true, opacity: 0.3 });
+const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+ring1.rotation.x = Math.PI / 3;
+neoGroup.add(ring1);
+
+const ringGeo2 = new THREE.TorusGeometry(11, 0.09, 16, 70);
+const ringMat2 = new THREE.MeshBasicMaterial({ color: 0xE88800, wireframe: true, transparent: true, opacity: 0.5 });
+const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+ring2.rotation.y = Math.PI / 4;
+neoGroup.add(ring2);
+
+// Polyhedron core
+const coreGeo = new THREE.OctahedronGeometry(4.2, 0);
+const coreMat = new THREE.MeshLambertMaterial({
+  color: 0x3A0F34,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.4
+});
+const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+neoGroup.add(coreMesh);
+
+neoGroup.position.set(0, 2, -10);
+scene.add(neoGroup);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xDDE3E8, 0.7);
+scene.add(ambientLight);
+
+const pLightOrange = new THREE.PointLight(0xE88800, 3.2, 85);
+pLightOrange.position.set(20, 20, 20);
+scene.add(pLightOrange);
+
+const pLightViolet = new THREE.PointLight(0x781C6A, 4.0, 95);
+pLightViolet.position.set(-25, -15, 15);
+scene.add(pLightViolet);
+
+// Interactive mouse parallax
+let mouseX = 0;
+let mouseY = 0;
+let targetX = 0;
+let targetY = 0;
+
+window.addEventListener('mousemove', (e) => {
+  mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+  mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+});
+
+const onResize = () => {
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+};
+window.addEventListener('resize', onResize);
+
+let clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const elapsedTime = clock.getElapsedTime();
+
+  targetX += (mouseX - targetX) * 0.05;
+  targetY += (mouseY - targetY) * 0.05;
+
+  neoGroup.rotation.y = elapsedTime * 0.18 + targetX * 0.4;
+  neoGroup.rotation.x = Math.sin(elapsedTime * 0.3) * 0.12 + targetY * 0.25;
+  neoGroup.position.y = 2 + Math.sin(elapsedTime * 0.8) * 1.4;
+
+  ring1.rotation.z = elapsedTime * 0.25;
+  ring2.rotation.y = -elapsedTime * 0.35;
+  coreMesh.rotation.y = elapsedTime * 0.45;
+  coreMesh.rotation.x = elapsedTime * 0.3;
+
+  gridHelper.position.z = (elapsedTime * 4) % 4;
+
+  particlesMesh.rotation.y = elapsedTime * 0.03;
+  particlesMesh.rotation.x = elapsedTime * 0.015;
+
+  camera.position.x += (targetX * 3.5 - camera.position.x) * 0.04;
+  camera.position.y += (-targetY * 3.5 - camera.position.y) * 0.04;
+  camera.lookAt(0, 0, 0);
+
+  renderer.render(scene, camera);
+}
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_8 -->
+<!-- Deep Aubergine Atmospheric Grain Overlay -->
+<div class="fixed inset-0 bg-[#1a0418]/65 pointer-events-none z-0"></div>
+<!-- TOP NEO-BRUTALIST HARD CHROME -->
+<header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 py-3 bg-[#120112] border-b-4 border-[#DDE3E8] flex items-center justify-between pointer-events-auto">
+<!-- Brand / Titlebar -->
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 bg-[#E88800] border-2 border-[#DDE3E8] flex items-center justify-center brutal-shadow-deep">
+<span class="material-symbols-outlined text-[#120112] font-black text-xl">shield</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-['Space_Grotesk'] font-black tracking-widest text-lg sm:text-xl text-[#DDE3E8] uppercase">INTERNSHIELD</span>
+<span class="px-2 py-0.5 bg-[#3A0F34] border-2 border-[#E88800] text-[#E88800] text-[10px] font-['JetBrains_Mono'] font-extrabold tracking-wider">OS_v4.2</span>
+</div>
+</div>
+</div>
+<!-- Central Stage Controls (Brutalist tabs) -->
+
+<!-- Hardware Status Diodes & Re-test -->
+<div class="flex items-center gap-3">
+<div class="hidden md:flex items-center gap-2 px-3 py-1 bg-[#1a0418] border-2 border-[#E88800] font-['JetBrains_Mono'] text-[11px] text-[#E88800]">
+<span class="w-2.5 h-2.5 bg-[#E88800] animate-ping"></span>
+<span>DEFENSE HARNESS READY</span>
+</div>
+<button class="brutal-btn p-1.5 bg-[#E88800] hover:bg-[#DDE3E8] border-2 border-[#120112] text-[#120112] brutal-shadow-deep flex items-center justify-center" onclick="resetFlow()" title="Reboot System">
+<span class="material-symbols-outlined font-black text-xl">restart_alt</span>
+</button>
+</div>
+</header>
+<!-- MAIN VIEWPORT CONTAINER -->
+<main class="relative z-10 min-h-screen pt-24 pb-20 px-3 sm:px-6 md:px-12 flex flex-col justify-center items-center">
+<!-- ============================================================== -->
+<!-- STAGE 1: TILTED LAPTOP-SCREEN FLOATING NEO-BRUTALIST LANDING   -->
+<!-- ============================================================== -->
+<section class="w-full max-w-5xl mx-auto flex flex-col items-center justify-center transition-all duration-500" id="stage1">
+<!-- Perspective Tilted Floating Chassis -->
+<div class="w-full animate-neo-laptop py-4">
+<!-- Laptop Bezel Top Bar -->
+<div class="bg-[#120112] border-4 border-b-0 border-[#DDE3E8] px-4 py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 bg-[#E88800] border border-[#120112]"></span>
+<span class="w-3.5 h-3.5 bg-[#DDE3E8] border border-[#120112]"></span>
+<span class="w-3.5 h-3.5 bg-[#3A0F34] border border-[#120112]"></span>
+<span class="ml-2 font-['JetBrains_Mono'] text-xs font-bold text-[#E88800] uppercase tracking-wider">// INTERNSHIELD // OS_v4.2 PROTOTYPE HARNESS</span>
+</div>
+<div class="flex items-center gap-3 font-['JetBrains_Mono'] text-[11px] text-[#DDE3E8]/80">
+<span class="hidden sm:inline">ZERO LOG RETENTION</span>
+<span class="px-1.5 py-0.5 bg-[#3A0F34] text-[#E88800] font-bold border border-[#E88800]">ISOLATED_GPU</span>
+</div>
+</div>
+<!-- Main Screen Body: Deep Aubergine + Heavy Solid Border + Offset Shadow -->
+<div class="w-full bg-[#20041f] border-4 border-[#DDE3E8] p-6 sm:p-12 brutal-shadow-marigold-lg relative overflow-hidden text-center flex flex-col items-center">
+<!-- Diagonal Accent Corner Tape -->
+<div class="absolute -top-7 -right-7 w-24 h-24 bg-[#E88800] text-[#120112] font-black font-['JetBrains_Mono'] text-[10px] flex items-end justify-center pb-1 rotate-45 border-2 border-[#120112]">
+            THREAT V4
+          </div>
+<!-- Brutalist Top Badge -->
+<div class="inline-flex items-center gap-2 px-4 py-1.5 bg-[#3A0F34] border-2 border-[#E88800] text-[#E88800] font-['JetBrains_Mono'] text-xs font-black tracking-widest uppercase mb-6 brutal-shadow-deep">
+<span class="material-symbols-outlined text-[16px]">security</span>
+            ANTI-PREDATORY TELEMETRY PROTOCOL
+          </div>
+<!-- High-Impact Neo-Brutalist Headline -->
+<h1 class="font-['Space_Grotesk'] text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-[1.02] mb-6 max-w-4xl">
+<span class="text-[#DDE3E8] block drop-shadow-[4px_4px_0px_#120112]">YOUR DREAM INTERNSHIP.</span>
+<span class="text-[#E88800] block mt-1 drop-shadow-[4px_4px_0px_#3A0F34]">NOT SOMEONE’S SCAM.</span>
+</h1>
+<!-- Subtitle -->
+<p class="font-['Inter'] text-sm sm:text-base md:text-lg text-[#DDE3E8] max-w-2xl mx-auto leading-relaxed mb-8 font-medium">
+            Real-time AI linguistic forensics, decoy recruitment domain deconstruction, and upfront fee traps mapped instantly before you expose personal data.
+          </p>
+<!-- 3 Neo-Brutalist Feature Badges with Hard Borders -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 w-full max-w-3xl mb-10 text-left">
+<div class="bg-[#120112] border-2 border-[#DDE3E8] p-4 brutal-shadow-marigold transition-transform hover:-translate-y-1">
+<div class="flex items-center gap-2 mb-1.5 text-[#E88800]">
+<span class="material-symbols-outlined text-lg">domain_disabled</span>
+<span class="font-['JetBrains_Mono'] text-xs font-extrabold uppercase">VECTOR 01</span>
+</div>
+<h3 class="font-['Space_Grotesk'] font-bold text-sm text-[#DDE3E8] uppercase tracking-wide">DECOY RECRUITMENT DOMAINS</h3>
+<p class="font-['Inter'] text-xs text-[#DDE3E8]/70 mt-1">Typosquatting, unverified TLDs (.work, .xyz) &amp; fake applicant subdomains.</p>
+</div>
+<div class="bg-[#120112] border-2 border-[#DDE3E8] p-4 brutal-shadow-marigold transition-transform hover:-translate-y-1">
+<div class="flex items-center gap-2 mb-1.5 text-[#E88800]">
+<span class="material-symbols-outlined text-lg">payments</span>
+<span class="font-['JetBrains_Mono'] text-xs font-extrabold uppercase">VECTOR 02</span>
+</div>
+<h3 class="font-['Space_Grotesk'] font-bold text-sm text-[#DDE3E8] uppercase tracking-wide">UNREGISTERED ESCROW / ZELLE</h3>
+<p class="font-['Inter'] text-xs text-[#DDE3E8]/70 mt-1">Advance fee equipment scams masquerading as refundable home-office gear deposits.</p>
+</div>
+<div class="bg-[#120112] border-2 border-[#DDE3E8] p-4 brutal-shadow-marigold transition-transform hover:-translate-y-1">
+<div class="flex items-center gap-2 mb-1.5 text-[#E88800]">
+<span class="material-symbols-outlined text-lg">timer</span>
+<span class="font-['JetBrains_Mono'] text-xs font-extrabold uppercase">VECTOR 03</span>
+</div>
+<h3 class="font-['Space_Grotesk'] font-bold text-sm text-[#DDE3E8] uppercase tracking-wide">24-HOUR PSYCHOLOGICAL URGENCY</h3>
+<p class="font-['Inter'] text-xs text-[#DDE3E8]/70 mt-1">High-pressure coercive deadlines engineered to bypass institutional university review.</p>
+</div>
+</div>
+<!-- Prominent Brutalist START Button with Hard Offset Shadow -->
+<button class="brutal-btn group inline-flex items-center gap-3 px-8 sm:px-10 py-5 bg-[#E88800] hover:bg-[#f59e0b] text-[#120112] font-['Space_Grotesk'] text-lg sm:text-xl font-black uppercase tracking-wider border-4 border-[#120112] brutal-shadow-silver cursor-pointer" onclick="switchStage(2); if('{{DATA:SCREEN:SCREEN_8}}') window.location.href='{{DATA:SCREEN:SCREEN_8}}';">
+<span class="material-symbols-outlined font-black text-2xl">verified_user</span>
+<span>START PROTOCOL VERIFICATION</span>
+<span class="material-symbols-outlined font-black text-2xl group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+</button>
+<!-- Privacy Footnote -->
+<div class="mt-6 flex items-center justify-center gap-2 font-['JetBrains_Mono'] text-[11px] text-[#DDE3E8]/80 font-bold uppercase">
+<span class="material-symbols-outlined text-[#E88800] text-sm">lock</span>
+            CLIENT-SIDE ISOLATED MEMORY • ZERO PERSISTENT LOGS
+          </div>
+</div>
+<!-- Laptop Base / Lip -->
+<div class="w-11/12 mx-auto h-4 bg-[#120112] border-x-4 border-b-4 border-[#DDE3E8] flex justify-center">
+<div class="w-24 h-2 bg-[#E88800] mt-0.5"></div>
+</div>
+</div>
+</section>
+<!-- ============================================================== -->
+<!-- STAGE 2: 3D INPUT WORKSPACE                                    -->
+<!-- ============================================================== -->
+<section class="w-full max-w-4xl mx-auto hidden transition-all duration-500" id="stage2">
+<!-- Brutalist Workspace Panel -->
+<div class="w-full bg-[#20041f] border-4 border-[#DDE3E8] brutal-shadow-silver-lg relative overflow-hidden">
+<!-- Workspace Header Banner -->
+<div class="bg-[#120112] border-b-4 border-[#DDE3E8] p-4 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<div class="w-3.5 h-3.5 bg-[#E88800] border border-[#120112]"></div>
+<span class="font-['JetBrains_Mono'] text-sm font-black text-[#DDE3E8] uppercase tracking-wider">INGESTION CONSOLE // SUSPICIOUS CORRESPONDENCE</span>
+</div>
+<div class="flex items-center gap-3 font-['JetBrains_Mono'] text-xs">
+<span class="px-2 py-1 bg-[#3A0F34] text-[#DDE3E8] border border-[#DDE3E8] font-bold" id="charCounter">0 / 7,000 CHARACTERS</span>
+<span class="px-2 py-1 bg-[#E88800] text-[#120112] font-black uppercase">BUFFER READY</span>
+</div>
+</div>
+<div class="p-6 sm:p-8 flex flex-col gap-6">
+<!-- Text Input Area -->
+<div class="relative bg-[#120112] border-2 border-[#DDE3E8] brutal-shadow-deep focus-within:border-[#E88800] focus-within:ring-2 focus-within:ring-[#E88800] transition-all">
+<div class="bg-[#3A0F34] border-b-2 border-[#DDE3E8] px-3 py-1.5 flex items-center justify-between font-['JetBrains_Mono'] text-[11px] text-[#DDE3E8]/80 font-bold uppercase">
+<span>RAW TEXT PAYLOAD</span>
+<span class="text-[#E88800]">SECURE RAM ENCLAVE</span>
+</div>
+<textarea class="w-full p-4 bg-transparent font-['JetBrains_Mono'] text-sm sm:text-base text-[#DDE3E8] placeholder-[#DDE3E8]/40 focus:outline-none resize-none leading-relaxed selection:bg-[#E88800] selection:text-[#120112]" id="threatInput" placeholder="Paste the suspicious internship offer email, LinkedIn InMail message, Telegram transcript, or PDF contract wording here..." rows="8"></textarea>
+<div class="p-2 border-t border-[#DDE3E8]/20 flex items-center justify-between font-['JetBrains_Mono'] text-[10px] text-[#DDE3E8]/60 bg-[#120112]/90">
+<span>ENCODING: UTF-8 STRICT</span>
+<span>SYNTAX TOKENIZER: READY</span>
+</div>
+</div>
+<!-- Hazard Warning Banner: Zero-Knowledge Privacy -->
+<div class="p-4 bg-[#3A0F34] border-4 border-[#E88800] brutal-shadow-deep flex items-start gap-3.5">
+<div class="p-2 bg-[#E88800] text-[#120112] shrink-0 font-black">
+<span class="material-symbols-outlined text-2xl font-black">warning</span>
+</div>
+<div>
+<span class="block font-['JetBrains_Mono'] text-xs font-black text-[#E88800] uppercase tracking-wider">
+                ZERO-KNOWLEDGE PRIVACY WARNING
+              </span>
+<p class="font-['JetBrains_Mono'] text-xs text-[#DDE3E8] font-bold uppercase leading-relaxed mt-1">
+                CLIENT-SIDE ISOLATED MEMORY • ZERO PII RETENTION • TRANSIENT LINGUISTIC DECONSTRUCTION.
+              </p>
+<p class="font-['Inter'] text-xs text-[#DDE3E8]/70 mt-0.5">
+                No applicant names, phone numbers, or student resumes are indexed or transmitted to external servers. Verification operates solely within this browser tab's volatile memory.
+              </p>
+</div>
+</div>
+<!-- Bottom Action Buttons -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
+<div class="flex items-center gap-3">
+<button class="brutal-btn px-4 py-3 bg-[#3A0F34] hover:bg-[#52164a] text-[#DDE3E8] border-2 border-[#DDE3E8] font-['Space_Grotesk'] text-xs sm:text-sm font-black uppercase tracking-wider brutal-shadow-deep flex items-center justify-center gap-2 cursor-pointer" onclick="loadSampleThreat()" type="button">
+<span class="material-symbols-outlined text-base text-[#E88800]">post_add</span>
+                LOAD SAMPLE SCAM
+              </button>
+<button class="brutal-btn px-4 py-3 bg-[#120112] hover:bg-[#20041f] text-[#DDE3E8] border-2 border-[#DDE3E8] font-['Space_Grotesk'] text-xs sm:text-sm font-black uppercase tracking-wider brutal-shadow-deep flex items-center justify-center gap-2 cursor-pointer" onclick="clearBuffer()" type="button">
+<span class="material-symbols-outlined text-base">backspace</span>
+                CLEAR BUFFER
+              </button>
+</div>
+<button class="brutal-btn px-8 py-3.5 bg-[#E88800] hover:bg-[#f59e0b] text-[#120112] border-4 border-[#120112] font-['Space_Grotesk'] text-base font-black uppercase tracking-wider brutal-shadow-silver flex items-center justify-center gap-2.5 cursor-pointer" id="verifyActionBtn" onclick="startScanningSequence()" type="button">
+<span class="material-symbols-outlined font-black text-xl">troubleshoot</span>
+<span>VERIFY MESSAGE</span>
+<span class="material-symbols-outlined font-black text-xl">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================== -->
+<!-- SCANNING TRANSITION OVERLAY                                    -->
+<!-- ============================================================== -->
+<section class="w-full max-w-3xl mx-auto hidden transition-all duration-300" id="scanningState">
+<div class="w-full bg-[#120112] border-4 border-[#E88800] p-8 sm:p-10 brutal-shadow-silver-lg relative overflow-hidden text-center">
+<!-- Animated Laser Line Sweep -->
+<div class="scanner-laser"></div>
+<div class="inline-flex p-3 bg-[#3A0F34] border-2 border-[#E88800] mb-4 text-[#E88800]">
+<span class="material-symbols-outlined text-3xl animate-spin font-black">radar</span>
+</div>
+<h2 class="font-['Space_Grotesk'] text-2xl sm:text-3xl font-black text-[#DDE3E8] uppercase tracking-wide">
+          DECONSTRUCTING TELEMETRY VECTORS
+        </h2>
+<p class="font-['JetBrains_Mono'] text-xs text-[#E88800] font-bold uppercase tracking-widest mt-1">
+          ISOLATING PREDATORY RECRUITMENT PATTERNS
+        </p>
+<!-- Scanning Matrix Logs -->
+<div class="mt-6 p-4 bg-[#20041f] border-2 border-[#DDE3E8] text-left font-['JetBrains_Mono'] text-xs space-y-2">
+<div class="flex items-center justify-between text-[#DDE3E8]" id="scanLog1">
+<span>[1/3] PARSING SYNTAX &amp; ENTROPY...</span>
+<span class="text-[#E88800] font-bold">COMPUTING</span>
+</div>
+<div class="flex items-center justify-between text-[#DDE3E8]/50" id="scanLog2">
+<span>[2/3] QUERYING WHOIS REPUTATION &amp; TLD AGE...</span>
+<span>PENDING</span>
+</div>
+<div class="flex items-center justify-between text-[#DDE3E8]/50" id="scanLog3">
+<span>[3/3] CROSS-REFERENCING RECRUITMENT ESCROW VECTORS...</span>
+<span>PENDING</span>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-center gap-2 font-['JetBrains_Mono'] text-[11px] text-[#DDE3E8]/70 font-bold uppercase">
+<span class="w-2 h-2 bg-[#E88800] animate-pulse"></span>
+          ACTIVE NEURAL THREAT MODEL APPLIED • NO CACHED PERSISTENCE
+        </div>
+</div>
+</section>
+<!-- ============================================================== -->
+<!-- STAGE 3: RESULTS SCREEN (NEO-BRUTALIST DECONSTRUCTION MATRIX)   -->
+<!-- ============================================================== -->
+<section class="w-full max-w-5xl mx-auto hidden transition-all duration-500" id="stage3">
+<!-- Top Action Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+<div>
+<div class="flex items-center gap-3">
+<h2 class="font-['Space_Grotesk'] text-2xl sm:text-3xl font-black text-[#DDE3E8] uppercase tracking-tight">
+              FORENSIC DECONSTRUCTION MATRIX
+            </h2>
+<span class="px-3 py-1 bg-[#E88800] text-[#120112] font-['JetBrains_Mono'] text-xs font-black uppercase tracking-wider border-2 border-[#120112]">
+              4 CRITICAL VECTORS DETECTED
+            </span>
+</div>
+<p class="font-['Inter'] text-xs sm:text-sm text-[#DDE3E8]/80 font-medium mt-1">
+            Original correspondence verified. High-risk extortion tokens and decoy routing detected.
+          </p>
+</div>
+<button class="brutal-btn px-4 py-2 bg-[#3A0F34] hover:bg-[#52164a] border-2 border-[#DDE3E8] text-[#DDE3E8] font-['JetBrains_Mono'] text-xs font-black uppercase tracking-wider brutal-shadow-deep flex items-center gap-2 cursor-pointer" onclick="switchStage(2)" type="button">
+<span class="material-symbols-outlined text-base text-[#E88800]">replay</span>
+          RE-TEST ANOTHER MESSAGE
+        </button>
+</div>
+<!-- MAIN CONTAINER: Sharp Neo-Brutalist Frame -->
+<div class="bg-[#20041f] border-4 border-[#DDE3E8] p-5 sm:p-8 brutal-shadow-silver-lg relative">
+<!-- Title Subhead -->
+<div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-[#DDE3E8]/30">
+<div class="flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-black text-[#E88800] uppercase tracking-wider">
+<span class="material-symbols-outlined text-base">radar</span>
+            SELECT ANY DETECTION CHIP OR HIGHLIGHTED PHRASE TO EXPAND FORENSIC DOSSIER
+          </div>
+<span class="hidden sm:inline-block font-['JetBrains_Mono'] text-[11px] bg-[#120112] px-2 py-0.5 border border-[#DDE3E8] text-[#DDE3E8]">
+            OVERALL THREAT: 97/100
+          </span>
+</div>
+<!-- 4 POP-OUT INTERACTIVE LABELS POSITIONED ABOVE MESSAGE -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-2" id="popoutChipsContainer">
+<!-- Label 1: Decoy Domain -->
+<button class="brutal-btn text-left p-3 bg-[#120112] border-2 border-[#E88800] brutal-shadow-marigold flex flex-col justify-between group cursor-pointer transition-all" id="chip-domain" onclick="selectDetection('domain')">
+<div class="flex items-center justify-between mb-1">
+<span class="font-['JetBrains_Mono'] text-[10px] font-black text-[#E88800] uppercase tracking-wider">[01] DECOY DOMAIN</span>
+<span class="w-2.5 h-2.5 bg-[#E88800]"></span>
+</div>
+<div class="font-['JetBrains_Mono'] text-xs font-extrabold text-[#DDE3E8] truncate">
+              @apex-technologies-global.work
+            </div>
+<span class="text-[10px] font-['JetBrains_Mono'] text-[#DDE3E8]/60 mt-1 uppercase">RISK SCORE: 96/100</span>
+</button>
+<!-- Label 2: Upfront Payment Vector -->
+<button class="brutal-btn text-left p-3 bg-[#120112] border-2 border-[#DDE3E8] brutal-shadow-deep flex flex-col justify-between group cursor-pointer transition-all" id="chip-deposit" onclick="selectDetection('deposit')">
+<div class="flex items-center justify-between mb-1">
+<span class="font-['JetBrains_Mono'] text-[10px] font-black text-[#E88800] uppercase tracking-wider">[02] UPFRONT PAYMENT</span>
+<span class="w-2.5 h-2.5 bg-[#E88800]"></span>
+</div>
+<div class="font-['JetBrains_Mono'] text-xs font-extrabold text-[#DDE3E8] truncate">
+              $350 Deposit via Zelle
+            </div>
+<span class="text-[10px] font-['JetBrains_Mono'] text-[#DDE3E8]/60 mt-1 uppercase">RISK SCORE: 99/100</span>
+</button>
+<!-- Label 3: Urgency Vector -->
+<button class="brutal-btn text-left p-3 bg-[#120112] border-2 border-[#DDE3E8] brutal-shadow-deep flex flex-col justify-between group cursor-pointer transition-all" id="chip-urgency" onclick="selectDetection('urgency')">
+<div class="flex items-center justify-between mb-1">
+<span class="font-['JetBrains_Mono'] text-[10px] font-black text-[#DDE3E8] uppercase tracking-wider">[03] URGENCY VECTOR</span>
+<span class="w-2.5 h-2.5 bg-[#DDE3E8]"></span>
+</div>
+<div class="font-['JetBrains_Mono'] text-xs font-extrabold text-[#DDE3E8] truncate">
+              12-Hour Forfeit Threat
+            </div>
+<span class="text-[10px] font-['JetBrains_Mono'] text-[#DDE3E8]/60 mt-1 uppercase">RISK SCORE: 92/100</span>
+</button>
+<!-- Label 4: Off-Platform Redirect -->
+<button class="brutal-btn text-left p-3 bg-[#120112] border-2 border-[#DDE3E8] brutal-shadow-deep flex flex-col justify-between group cursor-pointer transition-all" id="chip-telegram" onclick="selectDetection('telegram')">
+<div class="flex items-center justify-between mb-1">
+<span class="font-['JetBrains_Mono'] text-[10px] font-black text-[#E88800] uppercase tracking-wider">[04] OFF-PLATFORM REDIRECT</span>
+<span class="w-2.5 h-2.5 bg-[#E88800]"></span>
+</div>
+<div class="font-['JetBrains_Mono'] text-xs font-extrabold text-[#DDE3E8] truncate">
+              Telegram @ApexTalentDesk
+            </div>
+<span class="text-[10px] font-['JetBrains_Mono'] text-[#DDE3E8]/60 mt-1 uppercase">RISK SCORE: 95/100</span>
+</button>
+</div>
+<!-- CONNECTOR SVG GUIDE: Dynamic Animated Glowing Connector Lines -->
+<div class="w-full h-8 relative hidden lg:block pointer-events-none mb-1">
+<svg class="w-full h-full text-[#E88800]" preserveAspectRatio="none" viewBox="0 0 1000 32">
+<!-- Line 1 to Domain -->
+<path class="connector-dash" d="M 125,0 L 125,14 L 310,32" fill="none" id="svgLine1" stroke="#E88800" stroke-width="2"></path>
+<!-- Line 2 to Deposit -->
+<path d="M 375,0 L 375,12 L 460,32" fill="none" id="svgLine2" opacity="0.6" stroke="#DDE3E8" stroke-width="1.5"></path>
+<!-- Line 3 to Urgency -->
+<path d="M 625,0 L 625,12 L 670,32" fill="none" id="svgLine3" opacity="0.6" stroke="#DDE3E8" stroke-width="1.5"></path>
+<!-- Line 4 to Telegram -->
+<path d="M 875,0 L 875,14 L 790,32" fill="none" id="svgLine4" opacity="0.6" stroke="#DDE3E8" stroke-width="1.5"></path>
+</svg>
+</div>
+<!-- ORIGINAL MESSAGE CONTAINER: Primary Visual Focus with Bold Rectangular Highlight Boxes -->
+<div class="relative bg-[#120112] border-4 border-[#DDE3E8] p-6 sm:p-8 brutal-shadow-deep">
+<div class="flex items-center justify-between border-b-2 border-[#DDE3E8]/20 pb-3 mb-4 font-['JetBrains_Mono'] text-xs text-[#DDE3E8]/70">
+<span class="font-extrabold text-[#E88800]">// INGESTED RAW CORRESPONDENCE</span>
+<span>STATUS: HIGHLIGHTED FORENSIC VIEW</span>
+</div>
+<!-- The Original Submitted Text with 4 Sharp Bold Rectangular Detection Boxes -->
+<div class="font-['JetBrains_Mono'] text-sm sm:text-base text-[#DDE3E8] leading-loose selection:bg-[#E88800] selection:text-[#120112] select-text">
+<span>Subject: Official Selection Notice — Software Engineering Intern (Summer 2025)</span><br><br>
+<span>Dear Candidate,</span><br>
+<span>We are thrilled to extend an offer for our Summer Engineering program. To finalize recruitment records, reply immediately to our coordinator dispatch team via </span>
+<!-- Box 1: Decoy Domain -->
+<span class="cursor-pointer inline-block px-2 py-0.5 border-2 border-[#E88800] bg-[#E88800]/25 text-[#E88800] font-black hover:bg-[#E88800]/40 transition-colors brutal-shadow-deep" id="box-domain" onclick="selectDetection('domain')">
+              careers@apex-technologies-global.work
+            </span>.
+            <br><br>
+<span>Please note: due to security protocols, you must </span>
+<!-- Box 4: Off-Platform Telegram -->
+<span class="cursor-pointer inline-block px-2 py-0.5 border-2 border-[#DDE3E8] bg-[#3A0F34]/80 text-[#DDE3E8] font-black hover:border-[#E88800] hover:text-[#E88800] transition-colors brutal-shadow-deep" id="box-telegram" onclick="selectDetection('telegram')">
+              join our private Telegram channel @ApexTalentDesk to conduct interview
+            </span>
+<span> screening within today's queue. Furthermore, as an overseas placement applicant, you </span>
+<!-- Box 3: Urgency Vector -->
+<span class="cursor-pointer inline-block px-2 py-0.5 border-2 border-[#DDE3E8] bg-[#3A0F34]/80 text-[#DDE3E8] font-black hover:border-[#E88800] hover:text-[#E88800] transition-colors brutal-shadow-deep" id="box-urgency" onclick="selectDetection('urgency')">
+              must accept and sign within 12 hours or offer will be forfeited
+            </span>.
+            <br><br>
+<span>Upon verification, you </span>
+<!-- Box 2: Upfront Payment Vector -->
+<span class="cursor-pointer inline-block px-2 py-0.5 border-2 border-[#DDE3E8] bg-[#E88800]/20 text-[#E88800] font-black hover:bg-[#E88800]/35 transition-colors brutal-shadow-deep" id="box-deposit" onclick="selectDetection('deposit')">
+              must wire a $350 equipment onboarding deposit via Zelle
+            </span>
+<span> for courier dispatch of your corporate Apple workstation, 100% refundable upon first payroll cycle.</span>
+</div>
+</div>
+<!-- REVEALED INSPECTION DRAWER / CARD (Clicking any vector dynamically populates this) -->
+<div class="mt-6 p-6 bg-[#120112] border-4 border-[#E88800] brutal-shadow-marigold transition-all duration-300" id="inspectorCard">
+<!-- Inspector Header -->
+<div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b-2 border-[#DDE3E8]/20">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-[#3A0F34] border-2 border-[#E88800] flex items-center justify-center text-[#E88800] font-black" id="inspectorIconContainer">
+<span class="material-symbols-outlined text-2xl font-black" id="inspectIcon">domain_verification</span>
+</div>
+<div>
+<span class="font-['JetBrains_Mono'] text-xs font-black text-[#E88800] uppercase tracking-wider block" id="inspectRiskCategory">
+                  DECOY RECRUITMENT DOMAIN (CRITICAL RISK)
+                </span>
+<h3 class="font-['Space_Grotesk'] text-lg sm:text-xl font-black text-[#DDE3E8] uppercase mt-0.5" id="inspectTitle">
+                  careers@apex-technologies-global.work
+                </h3>
+</div>
+</div>
+<!-- Severity Score Badge -->
+<div class="text-right">
+<span class="block font-['JetBrains_Mono'] text-[10px] text-[#DDE3E8]/70 uppercase font-bold">SEVERITY INDEX</span>
+<span class="font-['Space_Grotesk'] text-2xl font-black text-[#E88800]" id="inspectScore">96 / 100 [CRITICAL]</span>
+</div>
+</div>
+<!-- Two-Column Forensic Explanation & Safety Advice -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+<!-- Explanation -->
+<div class="p-4 bg-[#20041f] border-2 border-[#DDE3E8]">
+<div class="flex items-center gap-2 mb-2 font-['JetBrains_Mono'] text-xs font-black text-[#DDE3E8] uppercase">
+<span class="material-symbols-outlined text-sm text-[#E88800]">microscope</span>
+                FORENSIC LINGUISTIC / INFRASTRUCTURE EXPLANATION
+              </div>
+<p class="font-['Inter'] text-xs sm:text-sm text-[#DDE3E8]/85 leading-relaxed font-normal" id="inspectExplanation">
+                The domain "apex-technologies-global.work" was registered 6 days ago via anonymous name servers. Legitimate corporations never use disposable .work or typosquatted domain suffixes to recruit college interns.
+              </p>
+</div>
+<!-- Actionable Advice -->
+<div class="p-4 bg-[#3A0F34] border-2 border-[#E88800]">
+<div class="flex items-center gap-2 mb-2 font-['JetBrains_Mono'] text-xs font-black text-[#E88800] uppercase">
+<span class="material-symbols-outlined text-sm text-[#E88800]">gavel</span>
+                ACTIONABLE SAFETY ADVICE
+              </div>
+<p class="font-['Inter'] text-xs sm:text-sm text-[#DDE3E8] leading-relaxed font-normal" id="inspectAdvice">
+                Immediately break contact. Never submit personal identification documents, SSN, or passport scans. Verify corporate openings directly at apextech.com/careers or via university handshake portals.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- JAVASCRIPT CONTROLLER -->
+<script>
+    // Detection Database matching user edit specs
+    const detectionRegistry = {
+      domain: {
+        title: "careers@apex-technologies-global.work",
+        category: "DECOY RECRUITMENT DOMAIN (CRITICAL RISK)",
+        score: "96 / 100 [CRITICAL]",
+        icon: "domain_verification",
+        explanation: "The domain 'apex-technologies-global.work' was registered 6 days ago via an offshore proxy registrar. Enterprise firms recruit exclusively through primary corporate domains (@apex.com) or certified ATS job boards (Greenhouse, Lever, Workday).",
+        advice: "Never transmit resumes, tax forms (W-4), or government IDs to unverified .work or .xyz TLDs. Cross-reference open requisition IDs directly on the official employer website."
+      },
+      deposit: {
+        title: "must wire a $350 equipment onboarding deposit via Zelle",
+        category: "UPFRONT PAYMENT VECTOR (EXTREME THREAT)",
+        score: "99 / 100 [CRITICAL]",
+        icon: "payments",
+        explanation: "Advance fee onboarding scams demand non-refundable person-to-person transfers (Zelle, Venmo, Wire) for 'hardware provisioning' or 'home office setups'. Legitimate Fortune 500 employers ship company-owned hardware direct to interns at zero cost.",
+        advice: "NO legitimate corporate internship ever requires applicants to pay for laptops, licenses, or onboarding fees. Cease communication and file a complaint with IC3.gov."
+      },
+      urgency: {
+        title: "must accept and sign within 12 hours or offer will be forfeited",
+        category: "24-HOUR PSYCHOLOGICAL URGENCY VECTOR",
+        score: "92 / 100 [HIGH RISK]",
+        icon: "alarm_on",
+        explanation: "Predatory syndicates introduce coercive, ultra-compressed deadlines (12-24 hours) to trigger panic and induce payment before candidates can consult career centers or campus advisors.",
+        advice: "Universities and ethical employers adhere to standardized offer acceptance windows (typically 1 to 2 weeks). Demands to sign within 12 hours indicate an active scam protocol."
+      },
+      telegram: {
+        title: "join our private Telegram channel @ApexTalentDesk to conduct interview",
+        category: "OFF-PLATFORM REDIRECT (HIGH RISK)",
+        score: "95 / 100 [CRITICAL]",
+        icon: "cell_tower",
+        explanation: "Funneling job candidates from standard email/LinkedIn channels into end-to-end encrypted messaging channels like Telegram or Signal prevents employer security audits and permits burner operator turnover.",
+        advice: "Never conduct professional internship interviews via text-only Telegram handles. Legitimate recruiters use authenticated video suites (Zoom, Google Meet, Microsoft Teams) from company emails."
+      }
+    };
+
+    // Stage Switcher
+    function switchStage(stageNum) {
+      const s1 = document.getElementById('stage1');
+      const s2 = document.getElementById('stage2');
+      const s3 = document.getElementById('stage3');
+      const scanning = document.getElementById('scanningState');
+      const b1 = document.getElementById('navBtn1');
+      const b2 = document.getElementById('navBtn2');
+      const b3 = document.getElementById('navBtn3');
+
+      // Nav Button style presets (Neo-Brutalist)
+      const activeClass = "px-3 sm:px-4 py-1.5 border-2 border-[#120112] bg-[#E88800] text-[#120112] font-black uppercase tracking-wider brutal-shadow-deep";
+      const inactiveClass = "px-3 sm:px-4 py-1.5 border-2 border-transparent bg-transparent text-[#DDE3E8] hover:bg-[#120112] hover:border-[#DDE3E8] uppercase tracking-wider transition-all";
+
+      b1.className = inactiveClass;
+      b2.className = inactiveClass;
+      b3.className = inactiveClass;
+
+      s1.classList.add('hidden');
+      s2.classList.add('hidden');
+      s3.classList.add('hidden');
+      scanning.classList.add('hidden');
+
+      if (stageNum === 1) {
+        s1.classList.remove('hidden');
+        b1.className = activeClass;
+      } else if (stageNum === 2) {
+        s2.classList.remove('hidden');
+        b2.className = activeClass;
+        updateCharCounter();
+      } else if (stageNum === 3) {
+        s3.classList.remove('hidden');
+        b3.className = activeClass;
+        selectDetection('domain');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Interactive Inspection Selector
+    function selectDetection(key) {
+      const data = detectionRegistry[key];
+      if (!data) return;
+
+      document.getElementById('inspectTitle').innerText = data.title;
+      document.getElementById('inspectRiskCategory').innerText = data.category;
+      document.getElementById('inspectScore').innerText = data.score;
+      document.getElementById('inspectIcon').innerText = data.icon;
+      document.getElementById('inspectExplanation').innerText = data.explanation;
+      document.getElementById('inspectAdvice').innerText = data.advice;
+
+      // Update popout buttons and text boxes highlights
+      const keys = ['domain', 'deposit', 'urgency', 'telegram'];
+      keys.forEach((k, idx) => {
+        const chip = document.getElementById('chip-' + k);
+        const box = document.getElementById('box-' + k);
+        const svgLine = document.getElementById('svgLine' + (idx + 1));
+
+        if (k === key) {
+          if (chip) {
+            chip.classList.add('border-[#E88800]', 'brutal-shadow-marigold', 'bg-[#1a0418]');
+            chip.classList.remove('border-[#DDE3E8]', 'brutal-shadow-deep');
+          }
+          if (box) {
+            box.classList.add('border-[#E88800]', 'bg-[#E88800]/30', 'text-[#E88800]');
+            box.classList.remove('border-[#DDE3E8]');
+          }
+          if (svgLine) {
+            svgLine.setAttribute('stroke', '#E88800');
+            svgLine.setAttribute('stroke-width', '2.5');
+            svgLine.setAttribute('opacity', '1');
+            svgLine.classList.add('connector-dash');
+          }
+        } else {
+          if (chip) {
+            chip.classList.remove('border-[#E88800]', 'brutal-shadow-marigold', 'bg-[#1a0418]');
+            chip.classList.add('border-[#DDE3E8]', 'brutal-shadow-deep');
+          }
+          if (box) {
+            box.classList.remove('border-[#E88800]', 'bg-[#E88800]/30');
+            box.classList.add('border-[#DDE3E8]');
+          }
+          if (svgLine) {
+            svgLine.setAttribute('stroke', '#DDE3E8');
+            svgLine.setAttribute('stroke-width', '1.5');
+            svgLine.setAttribute('opacity', '0.4');
+            svgLine.classList.remove('connector-dash');
+          }
+        }
+      });
+    }
+
+    // Character Counter
+    const threatInput = document.getElementById('threatInput');
+    function updateCharCounter() {
+      if (!threatInput) return;
+      const count = threatInput.value.length;
+      document.getElementById('charCounter').innerText = count.toLocaleString() + " / 7,000 CHARACTERS";
+    }
+    if (threatInput) {
+      threatInput.addEventListener('input', updateCharCounter);
+    }
+
+    // Load Sample Scam
+    function loadSampleThreat() {
+      threatInput.value = `Subject: Official Selection Notice — Software Engineering Intern (Summer 2025)
+
+Dear Candidate,
+We are thrilled to extend an offer for our Summer Engineering program. To finalize recruitment records, reply immediately to our coordinator dispatch team via careers@apex-technologies-global.work.
+
+Please note: due to security protocols, you must join our private Telegram channel @ApexTalentDesk to conduct interview screening within today's queue. Furthermore, as an overseas placement applicant, you must accept and sign within 12 hours or offer will be forfeited.
+
+Upon verification, you must wire a $350 equipment onboarding deposit via Zelle for courier dispatch of your corporate Apple workstation, 100% refundable upon first payroll cycle.`;
+      updateCharCounter();
+    }
+
+    // Clear Buffer
+    function clearBuffer() {
+      threatInput.value = "";
+      updateCharCounter();
+    }
+
+    // Scanning Transition Sequence
+    function startScanningSequence() {
+      const s2 = document.getElementById('stage2');
+      const scanView = document.getElementById('scanningState');
+      const log1 = document.getElementById('scanLog1');
+      const log2 = document.getElementById('scanLog2');
+      const log3 = document.getElementById('scanLog3');
+
+      s2.classList.add('hidden');
+      scanView.classList.remove('hidden');
+
+      setTimeout(() => {
+        log1.querySelector('span:last-child').innerText = 'COMPLETE';
+        log1.querySelector('span:last-child').classList.replace('text-[#E88800]', 'text-[#DDE3E8]');
+        log2.classList.remove('text-[#DDE3E8]/50');
+        log2.classList.add('text-[#DDE3E8]');
+        log2.querySelector('span:last-child').innerText = 'QUERYING';
+        log2.querySelector('span:last-child').classList.add('text-[#E88800]', 'font-bold');
+      }, 600);
+
+      setTimeout(() => {
+        log2.querySelector('span:last-child').innerText = 'FLAGGED';
+        log2.querySelector('span:last-child').classList.replace('text-[#E88800]', 'text-[#DDE3E8]');
+        log3.classList.remove('text-[#DDE3E8]/50');
+        log3.classList.add('text-[#DDE3E8]');
+        log3.querySelector('span:last-child').innerText = 'MATCH FOUND';
+        log3.querySelector('span:last-child').classList.add('text-[#E88800]', 'font-bold');
+      }, 1200);
+
+      setTimeout(() => {
+        scanView.classList.add('hidden');
+        switchStage(3);
+      }, 1800);
+    }
+
+    // Reset Flow
+    function resetFlow() {
+      switchStage(1);
+    }
+  </script>
+
+
+
+
+
+
+</body></html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>InternShield — Message Verification</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #22051F;
+      }
+      body {
+        background-color: #22051F;
+        min-height: 100vh;
+      }
+    }
+
+    /* Neo-Brutalist Hard Dimensional Shadows */
+    .brutal-shadow {
+      box-shadow: 6px 6px 0px #160214;
+    }
+    .brutal-shadow-btn {
+      box-shadow: 4px 4px 0px #160214;
+    }
+
+    /* Active Press Button states */
+    .brutal-btn {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .brutal-btn:active {
+      transform: translate(3px, 3px) !important;
+      box-shadow: 1px 1px 0px #160214 !important;
+    }
+</style>
+<meta content="web_standard" name="shell-type">
+</head>
+<body class="text-[#DDE3E8] font-['Space_Grotesk'] min-h-screen flex flex-col justify-between selection:bg-[#E88800] selection:text-[#22051F] grid-pattern" style="background-color: rgb(34, 5, 31); background-image: linear-gradient(to right, rgba(221, 227, 232, 0.05) 1px, transparent 1px), linear-gradient(rgba(221, 227, 232, 0.05) 1px, transparent 1px); background-size: 24px 24px;">
+<!-- MINIMAL TOP HEADER -->
+<header class="w-full px-6 sm:px-12 py-5 flex items-center justify-between border-b-[3px] border-[#3A0F34]">
+<a href="{{DATA:SCREEN:SCREEN_20}}" class="flex items-center gap-3 cursor-pointer group text-decoration-none" title="Return to Landing"><div class="w-8 h-8 bg-[#E88800] border-2 border-[#160214] flex items-center justify-center shadow-[3px_3px_0px_#160214] group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"><span class="material-symbols-outlined text-[#160214] font-black text-lg">shield</span></div><span class="font-['Space_Grotesk'] font-extrabold tracking-wider text-lg text-[#DDE3E8] uppercase group-hover:text-[#E88800] transition-colors">INTERNSHIELD</span></a>
+<div class="flex items-center gap-3"><a href="{{DATA:SCREEN:SCREEN_20}}" class="font-['JetBrains_Mono'] text-xs font-bold text-[#DDE3E8] hover:text-[#E88800] border border-[#3A0F34] hover:border-[#E88800] bg-[#1e031b] px-2.5 py-1 uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer"><span class="material-symbols-outlined text-sm">arrow_back</span><span>RETURN</span></a><div class="font-['JetBrains_Mono'] text-xs font-bold text-[#E88800] tracking-widest uppercase hidden sm:block">VERIFICATION_PORTAL</div></div>
+</header>
+<!-- MAIN CONTENT AREA -->
+<main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-8 py-12"><div class="w-full max-w-4xl flex flex-col items-center px-4"><div class="text-center mb-8 sm:mb-10"><h1 class="font-['Space_Grotesk'] text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#DDE3E8] uppercase leading-[1.08]">GOT AN INTERNSHIP OFFER?<br><span class="text-[#E88800]">LET'S PUT IT TO THE TEST.</span></h1></div><div class="w-full flex flex-col items-center"><div class="w-full bg-[#1e031b] border-[4px] border-[#3A0F34] brutal-shadow-monitor relative" style="background-color: rgb(221, 227, 232); border: 4px solid rgb(221, 227, 232); box-shadow: rgb(22, 2, 20) 6px 6px 0px;"><div class="h-9 bg-[#290525] border-b-[3px] border-[#3A0F34] px-4 flex items-center justify-between" style="background-color: rgb(193, 199, 204); border-bottom: 3px solid rgb(22, 2, 20);"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#E88800]/40 border border-[#E88800]/80 inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-[#3A0F34] border border-[#544434] inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-[#3A0F34] border border-[#544434] inline-block"></span></div><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#E88800] animate-pulse"></span><span class="font-['JetBrains_Mono'] text-[11px] font-bold text-[#DDE3E8]/70 tracking-widest uppercase" style="color: rgb(22, 2, 20);">SECURE_INSPECT // V2.4</span></div><div class="w-4"></div></div><div class="p-5 sm:p-7 bg-[#7d4405] relative flex flex-col min-h-[380px] sm:min-h-[420px]"><textarea class="w-full flex-1 bg-transparent border-0 p-0 text-[#DDE3E8] placeholder:text-[#DDE3E8]/60 font-['JetBrains_Mono'] text-sm sm:text-base leading-relaxed resize-none focus:ring-0 focus:outline-none" id="messageInput" maxlength="7000" placeholder="Paste your message, offer letter, or email here..."></textarea><div class="flex justify-between items-center pt-3 border-t border-[#DDE3E8]/10 mt-2"><span class="font-['JetBrains_Mono'] text-[11px] text-[#DDE3E8]/50 uppercase tracking-wider select-none">READY FOR SCAN</span><span class="font-['JetBrains_Mono'] text-xs font-bold text-[#DDE3E8] select-none" id="charCount">0 / 7000</span></div></div></div><div class="w-36 h-4 bg-[#290525] border-x-[3px] border-b-[3px] border-[#3A0F34]" style="background-color: rgb(221, 227, 232); border-color: rgb(22, 2, 20);"></div><div class="w-56 h-3 bg-[#1e031b] border-[3px] border-[#3A0F34] shadow-[4px_4px_0px_#160214]" style="background-color: rgb(221, 227, 232); border-color: rgb(22, 2, 20);"></div></div><p class="font-['JetBrains_Mono'] text-xs sm:text-sm text-[#DDE3E8]/70 text-center mt-6 px-2">Do not paste personal information such as Aadhaar, bank details or passwords.</p><div class="mt-7 flex justify-center w-full"><button class="brutal-btn brutal-shadow-btn px-10 py-3.5 bg-[#E88800] hover:bg-[#ff960a] border-[3px] border-[#3A0F34] text-[#160214] font-['Space_Grotesk'] font-extrabold text-base uppercase tracking-wider cursor-pointer" id="verifyBtn" onclick="handleVerify()" type="button">VERIFY</button></div><script>function handleVerify(){const content=document.getElementById('messageInput')?.value?.trim();const btn=document.getElementById('verifyBtn');if(btn){btn.innerText='VERIFYING...';btn.disabled=true;}setTimeout(()=>{window.location.href='{{DATA:SCREEN:SCREEN_2}}';},400);}<\/script></script></div></main>
+<!-- MINIMAL FOOTER SPACER / ACCENT -->
+<footer class="w-full py-4 text-center border-t border-[#3A0F34]/50">
+<span class="font-['JetBrains_Mono'] text-[11px] text-[#DDE3E8]/40 tracking-widest uppercase">
+    SAFEGUARDING TALENT • ZERO DATA RETENTION
+  </span>
+</footer>
+<!-- INTERACTION SCRIPT -->
+<script>
+  const messageInput = document.getElementById('messageInput');
+  const charCount = document.getElementById('charCount');
+  const verifyBtn = document.getElementById('verifyBtn');
+
+  messageInput.addEventListener('input', () => {
+    const len = messageInput.value.length;
+    charCount.textContent = `${len} / 7000`;
+  });
+
+  function handleVerify() {
+    const content = messageInput.value.trim();
+    if (!content) {
+      messageInput.focus();
+      return;
+    }
+    verifyBtn.innerText = 'VERIFYING...';
+    verifyBtn.disabled = true;
+    setTimeout(() => {
+      verifyBtn.innerText = 'VERIFY';
+      verifyBtn.disabled = false;
+    }, 1000);
+  }
+</script>
+
+
+
+
+
+
+</body></html>

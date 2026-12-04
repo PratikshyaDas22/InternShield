@@ -1,6 +1,7 @@
 # InternShield 🛡️
 
 ### Your Dream Internship. Not Someone's Scam.
+🌐 **Live Website:** [Visit InternShield](https://intern-shield.ai.studio)
 
 InternShield is an AI-powered tool that helps students and job seekers check internship and job offers for possible scams and warning signs.
 
